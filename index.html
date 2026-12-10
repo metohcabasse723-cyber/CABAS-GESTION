@@ -1,983 +1,448 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Affiches Pro &amp; Formations — Commande Directe WhatsApp</title>
-<style>
-:root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --card: #162032;
-  --text: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #f59e0b;
-  --formation: #38bdf8;
-  --ia: #a855f7;
-  --whatsapp: #22c55e;
-  --whatsapp-hover: #16a34a;
-  --border: rgba(255, 255, 255, 0.08);
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
-}
+    <title>Gestion Entreprise</title>
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-}
-
-.container {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 18px;
-}
-
-/* EN-TÊTE */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(15, 23, 42, 0.94);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 0;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.logo {
-  font-size: 1.2rem;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-}
-
-.logo span {
-  color: var(--accent);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.nav-link {
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-.nav-link:hover {
-  color: var(--accent);
-}
-
-.nav-cta {
-  background: var(--whatsapp);
-  color: #052e16;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 9px 16px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-}
-
-/* HERO */
-.hero {
-  padding: 50px 0 34px;
-  text-align: center;
-}
-
-.badge {
-  display: inline-block;
-  background: rgba(245, 158, 11, 0.15);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-
-.hero h1 {
-  font-size: clamp(1.7rem, 4vw, 2.7rem);
-  font-weight: 800;
-  max-width: 800px;
-  margin: 0 auto 14px;
-}
-
-.hero p {
-  color: var(--muted);
-  max-width: 660px;
-  margin: 0 auto 24px;
-  font-size: 1rem;
-}
-
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: #111827;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 12px 22px;
-  border-radius: 10px;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-  padding: 12px 22px;
-  border-radius: 10px;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-}
-
-/* RACCOURCIS PAR DOMAINE */
-.domain-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 34px;
-  justify-content: center;
-}
-
-.domain-pill {
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  border: 1px solid var(--border);
-  padding: 8px 15px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.domain-pill:hover {
-  background: var(--accent);
-  color: #111827;
-  border-color: var(--accent);
-}
-
-.domain-pill.pill-formation {
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #7dd3fc;
-}
-
-.domain-pill.pill-formation:hover {
-  background: var(--formation);
-  color: #0f172a;
-}
-
-/* SECTIONS */
-.catalogue,
-.formations-section {
-  padding: 24px 0 60px;
-}
-
-.domain-section {
-  margin-bottom: 48px;
-  scroll-margin-top: 76px;
-}
-
-.domain-header {
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.domain-header h2 {
-  font-size: 1.45rem;
-  color: var(--accent);
-}
-
-.formations-header h2 {
-  font-size: 1.6rem;
-  color: var(--formation);
-}
-
-.domain-header p {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* GRILLE */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 20px;
-}
-
-.affiche-card,
-.formation-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  min-width: 0;
-}
-
-.formation-card {
-  border-color: rgba(56, 189, 248, 0.25);
-}
-
-.formation-card.ia-card {
-  border-color: rgba(168, 85, 247, 0.45);
-  background: linear-gradient(180deg, rgba(168, 85, 247, 0.08) 0%, var(--card) 100%);
-}
-
-/* IMAGES DES AFFICHES */
-.affiche-img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 350px;
-  object-fit: contain;
-  object-position: center;
-  background: #0b1220;
-  border-radius: 8px;
-}
-
-/* CONTENU DES CARTES */
-.affiche-body,
-.formation-body {
-  padding: 16px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
-.formation-top {
-  padding: 16px 16px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.ref-tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--accent);
-  letter-spacing: 0.5px;
-}
-
-.formation-tag {
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--formation);
-  letter-spacing: 0.5px;
-}
-
-.ia-card .formation-tag {
-  color: #d8b4fe;
-}
-
-.level-badge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  color: #7dd3fc;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.ia-card .level-badge {
-  background: rgba(168, 85, 247, 0.18);
-  color: #e9d5ff;
-  border-color: rgba(168, 85, 247, 0.4);
-}
-
-.affiche-title,
-.formation-title {
-  font-size: 1.08rem;
-  font-weight: 700;
-}
-
-.affiche-desc,
-.formation-desc {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-/* PROGRAMME DES FORMATIONS */
-.syllabus {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.88rem;
-  color: #e2e8f0;
-  margin-top: 2px;
-}
-
-.syllabus li::before {
-  content: "✓ ";
-  color: var(--formation);
-  font-weight: 800;
-}
-
-.ia-card .syllabus li::before {
-  color: #c084fc;
-}
-
-/* PRIX ET BOUTONS */
-.affiche-footer,
-.formation-footer {
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.price {
-  font-weight: 800;
-  font-size: 1rem;
-  color: #fde68a;
-}
-
-.formation-price {
-  font-weight: 800;
-  font-size: 1rem;
-  color: #7dd3fc;
-}
-
-.ia-card .formation-price {
-  color: #e9d5ff;
-}
-
-.btn-order {
-  background: var(--whatsapp);
-  color: #052e16;
-  text-decoration: none;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  display: inline-block;
-  transition: background 0.2s;
-}
-
-.btn-order:hover {
-  background: var(--whatsapp-hover);
-  color: #ffffff;
-}
-
-/* PIED DE PAGE */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 18px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.92rem;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-footer a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-footer a:hover {
-  text-decoration: underline;
-}
-
-/* TABLETTES */
-@media (max-width: 768px) {
-  .container {
-    padding: 0 14px;
-  }
-
-  .hero {
-    padding: 38px 0 28px;
-  }
-
-  .nav {
-    justify-content: center;
-  }
-
-  .nav-links {
-    justify-content: center;
-  }
-
-  .affiche-img {
-    height: 320px;
-  }
-}
-
-/* TÉLÉPHONES */
-@media (max-width: 480px) {
-  .container {
-    padding: 0 12px;
-  }
-
-  .nav {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .nav-links {
-    gap: 10px;
-  }
-
-  .nav-link {
-    font-size: 0.85rem;
-  }
-
-  .hero h1 {
-    font-size: 1.7rem;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .affiche-img {
-    height: 300px;
-  }
-
-  .affiche-card,
-  .formation-card {
-    padding: 14px;
-  }
-
-  .affiche-footer,
-  .formation-footer {
-    align-items: flex-start;
-  }
-
-  .btn-order {
-    padding: 9px 12px;
-  }
-}
-</style>
+    <link rel="stylesheet" href="nouveau 1.css">
 </head>
-<link rel="stylesheet" href="style.css">
+
 <body>
 
-  <header>
-    <div class="container nav">
-      <div class="logo">AFFICHES<span>PRO</span></div>
-      <div class="nav-links">
-		<a herf="https://wa.me/2990160147663?bonjour%20je%20veux%m'inscrire%20sur"/>
-        <a class="nav-link" href="#catalogue">Affiches</a>
-        <a class="nav-link" href="#formations">Formations</a>
-        <a class="nav-cta" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20souhaite%20commander%20une%20affiche%20ou%20suivre%20une%20formation." target="_blank" rel="noopener">WhatsApp Direct</a>
-      </div>
-    </div>
-  </header>
+<!-- AVERTISSEMENT  -->
+<div class="avertissement">
+    <div class="avertissement-icone">⚠️</div>
 
-  <section class="hero">
-    <div class="container">
-      <div class="badge">Numérique &amp; Impression Bâche • Formations Pratiques</div>
-      <h1>Des affiches pros et Imprimer sur bâche directement pour vous &amp; des formations pour booster votre activité</h1>
-      <p>
-        Choisissez un modèle ci-dessous pour commander votre affiche sur WhatsApp, ou inscrivez-vous à nos formations pratiques : <strong>Excel, Word, PowerPoint, Internet, Canva et Intelligence Artificielle (IA)</strong>.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#catalogue">Choisir une affiche</a>
-        <a class="btn-secondary" href="#formations">Voir les formations</a>
-      </div>
-    </div>
-  </section>
+    <div class="avertissement-texte">
+        <strong>AVERTISSEMENT IMPORTANT</strong>
 
-  <section id="catalogue" class="catalogue">
-    <div class="container">
-
-      <nav class="domain-bar" aria-label="Domaines">
-        <a class="domain-pill" href="#tailleur">Tailleur</a>
-        <a class="domain-pill" href="#restaurant">Restaurant</a>
-        <a class="domain-pill" href="#coiffeuse">Coiffeuse</a>
-        <a class="domain-pill" href="#lavage">Lavage</a>
-        <a class="domain-pill" href="#commercant">Commerçant</a>
-        <a class="domain-pill pill-formation" href="#formations">Formations (6)</a>
-      </nav>
-
-      <!-- TAILLEUR -->
-      <div id="tailleur" class="domain-section">
-        <div class="domain-header">
-          <h2>Tailleur</h2>
-        </div>
-        <div class="grid">
-          <article class="affiche-card">
-            <img class="affiche-img" src="Cu1.jpg" alt="Modèle Affiche Tailleur 1" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Tailleur • Réf. T01</span>
-              <h3 class="affiche-title">Couture Sur Mesure</h3>
-              <p class="affiche-desc">Costumes, robes de cérémonie, tenues traditionnelles.</p>
-			  <p>Dimension = 2m / 0,5m</p>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Tailleur%20T01." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="Cu2.jpg" alt="Modèle Affiche Tailleur 2" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Tailleur • Réf. T02</span>
-              <h3 class="affiche-title">Promo Spéciale Fêtes</h3>
-              <p class="affiche-desc">Offre limitée, réservez votre couture dès maintenant.</p>
-			  <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Tailleur%20T02." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="Cu3.jpg" alt="Modèle Affiche Tailleur 3" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Tailleur • Réf. T03</span>
-              <h3 class="affiche-title">Atelier Couture &amp; Retouches</h3>
-              <p class="affiche-desc">Service rapide, tous types de réparations et ajustements.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Tailleur%20T03." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- RESTAURANT -->
-      <div id="restaurant" class="domain-section">
-        <div class="domain-header">
-          <h2>Restaurant / Maquis</h2>
-        </div>
-        <div class="grid">
-          <article class="affiche-card">
-            <img class="affiche-img" src="r1.jpg" alt="Modèle Affiche Restaurant 1" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Restaurant • Réf. R01</span>
-              <h3 class="affiche-title">Menu du Jour</h3>
-              <p class="affiche-desc">Plats locaux et internationaux, découvrez nos spécialités.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Restaurant%20R01." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="r2.jpg" alt="Modèle Affiche Restaurant 2" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Restaurant • Réf. R02</span>
-              <h3 class="affiche-title">Livraison à Domicile</h3>
-              <p class="affiche-desc">Commandez vos repas et faites-vous livrer rapidement.</p>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Restaurant%20R02." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="r3.jpg" alt="Modèle Affiche Restaurant 3" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Restaurant • Réf. R03</span>
-              <h3 class="affiche-title">Grillades &amp; Barbecue</h3>
-              <p class="affiche-desc">Soirée spéciale tous les week-ends, ambiance assurée.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Restaurant%20R03." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- COIFFEUSE -->
-      <div id="coiffeuse" class="domain-section">
-        <div class="domain-header">
-          <h2>Salon de Coiffure</h2>
-        </div>
-        <div class="grid">
-          <article class="affiche-card">
-            <img class="affiche-img" src="Ta2.jpg" alt="Modèle Affiche Coiffure 1" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Coiffeuse • Réf. C01</span>
-              <h3 class="affiche-title">Tresses &amp; Nattes</h3>
-              <p class="affiche-desc">Tous styles de tresses, Africaines, vanilles, etc.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Coiffeuse%20C01." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="Ta1.jpg" alt="Modèle Affiche Coiffure 2" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Coiffeuse • Réf. C02</span>
-              <h3 class="affiche-title">Soins Capillaires</h3>
-              <p class="affiche-desc">Shampoing, masque, lissage, traitement des cheveux.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Coiffeuse%20C02." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="Ta3.jpg" alt="Modèle Affiche Coiffure 3" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Coiffeuse • Réf. C03</span>
-              <h3 class="affiche-title">Maquillage &amp; Beauté</h3>
-              <p class="affiche-desc">Make-up pour mariée, soirée, événement spécial.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Coiffeuse%20C03." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- LAVAGE -->
-      <div id="lavage" class="domain-section">
-        <div class="domain-header">
-          <h2>Lavage Auto / Moto</h2>
-        </div>
-        <div class="grid">
-          <article class="affiche-card">
-            <img class="affiche-img" src="L1.jpg" alt="Modèle Affiche Lavage 1" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Lavage • Réf. L01</span>
-              <h3 class="affiche-title">Lavage Auto Complet</h3>
-              <p class="affiche-desc">Nettoyage intérieur et extérieur, aspiration, lustrage.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Lavage%20L01." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="L2.jpg" alt="Modèle Affiche Lavage 2" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Lavage • Réf. L02</span>
-              <h3 class="affiche-title">Lavage Moto Express</h3>
-              <p class="affiche-desc">Nettoyage rapide et efficace de votre deux-roues.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Lavage%20L02." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="L3.jpg" alt="Modèle Affiche Lavage 3" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Lavage • Réf. L03</span>
-              <h3 class="affiche-title">Formule Abonnement</h3>
-              <p class="affiche-desc">Lavez votre véhicule toute l'année à prix réduit.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Lavage%20L03." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- COMMERÇANT -->
-      <div id="commercant" class="domain-section">
-        <div class="domain-header">
-          <h2>Commerçant / Boutique</h2>
-        </div>
-        <div class="grid">
-          <article class="affiche-card">
-            <img class="affiche-img" src="C1.jpg" alt="Modèle Affiche Commerçant 1" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Commerçant • Réf. CM01</span>
-              <h3 class="affiche-title">Arrivage Exclusif</h3>
-              <p class="affiche-desc">Nouvelle collection disponible en boutique, quantités limitées.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Commer%C3%A7ant%20CM01." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="C2.jpg" alt="Modèle Affiche Commerçant 2" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Commerçant • Réf. CM02</span>
-              <h3 class="affiche-title">Vente en Gros &amp; Détail</h3>
-              <p class="affiche-desc">Prix imbattables sur une large gamme de produits.</p>
-			   <p>Dimension = 2m / 0,5m<P>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Commer%C3%A7ant%20CM02." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="affiche-card">
-            <img class="affiche-img" src="C3.jpg" alt="Modèle Affiche Commerçant 3" loading="lazy"/>
-            <div class="affiche-body">
-              <span class="ref-tag">Commerçant • Réf. CM03</span>
-              <h3 class="affiche-title">Grande Liquidation</h3>
-              <p class="affiche-desc">Tout doit disparaître, profitez de nos remises exceptionnelles.</p>
-              <div class="affiche-footer">
-                <span class="price">5 000 FCFA</span>
-                <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20commander%20le%20mod%C3%A8le%20Commer%C3%A7ant%20CM03." target="_blank" rel="noopener">Commander</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-    </div>
-  </section>
-  
-  <section class="prix">
-  <h2>Comment je peux calculer mon prix + </h2>
-  <p>Pour calculer mon prix je fais ceci</p>
-  <p>C'est très  simple, <br>2500F le m2 + 3000F</p>
-  <p>Exemple : 3m x 2m = 6 m2<br>
-  6 x 2 000F + 3000 = 15 000F<br>
-  <p>Tu veux une  autre  taille ? Envoie-nous ta longeur et largeur sur WhatsApp</p>
-  <a class="btn" href="https://wa.me/2290160147663?text=Bonjour%20je%20veux%20connaître%20prix%20de%20ma%20bâche%20qui%20mesure:">Demander  mon prix sur WhatSapp</a>
-  </section>
-
-  <!-- SECTION FORMATIONS -->
-  <section id="formations" class="formations-section">
-    <div class="container">
-      <div class="domain-header formations-header">
-        <h2>Nos Formations Pratiques</h2>
-        <p>Maîtrisez les outils numériques indispensables : Excel, Word, PowerPoint, Internet, Canva et l'Intelligence Artificielle (IA).</p>
-      </div>
-
-      <div class="grid">
-        <!-- EXCEL -->
-        <article class="formation-card">
-          <div class="formation-top">
-            <span class="formation-tag">Formation • Excel</span>
-            <span class="level-badge">Pratique</span>
-          </div>
-          <div class="formation-body">
-            <h3 class="formation-title">Maîtriser Microsoft Excel</h3>
-            <p class="formation-desc">Gérez vos ventes, stocks, budgets et calculs sans erreur.</p>
-            <ul class="syllabus">
-              <li>Tableaux clairs, tri et mise en forme</li>
-              <li>Formules essentielles (SOMME, SI, MOYENNE...)</li>
-              <li>Suivi de caisse, stock et factures simples</li>
-            </ul>
-            <div class="formation-footer">
-              <span class="formation-price">6 000 FCFA</span>
-              <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20Excel." target="_blank" rel="noopener">S'inscrire</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- WORD -->
-        <article class="formation-card">
-          <div class="formation-top">
-            <span class="formation-tag">Formation • Word</span>
-            <span class="level-badge">Essentiel</span>
-          </div>
-          <div class="formation-body">
-            <h3 class="formation-title">Rédiger sur Microsoft Word</h3>
-            <p class="formation-desc">Créez des documents propres, lisibles et prêts à imprimer.</p>
-            <ul class="syllabus">
-              <li>Mise en page, titres, polices et marges</li>
-              <li>Factures, reçus, courriers et CV pros</li>
-              <li>Insertion d'images, tableaux et export PDF</li>
-            </ul>
-            <div class="formation-footer">
-              <span class="formation-price">5 000 FCFA</span>
-              <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20Word." target="_blank" rel="noopener">S'inscrire</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- POWERPOINT -->
-        <article class="formation-card">
-          <div class="formation-top">
-            <span class="formation-tag">Formation • PowerPoint</span>
-            <span class="level-badge">Présentation</span>
-          </div>
-          <div class="formation-body">
-            <h3 class="formation-title">Présentations PowerPoint</h3>
-            <p class="formation-desc">Concevez des diapositives percutantes pour vos cours ou projets.</p>
-            <ul class="syllabus">
-              <li>Structure d'une présentation claire et visuelle</li>
-              <li>Textes courts, icônes, graphiques et transitions</li>
-              <li>Préparation d'un exposé ou pitch client</li>
-            </ul>
-            <div class="formation-footer">
-              <span class="formation-price">5 000 FCFA</span>
-              <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20PowerPoint." target="_blank" rel="noopener">S'inscrire</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- INTERNET -->
-        <article class="formation-card">
-          <div class="formation-top">
-            <span class="formation-tag">Formation • Internet</span>
-            <span class="level-badge">Autonomie</span>
-          </div>
-          <div class="formation-body">
-            <h3 class="formation-title">Usage Efficace d'Internet</h3>
-            <p class="formation-desc">Naviguez en sécurité, organisez vos fichiers et trouvez les bonnes infos.</p>
-            <ul class="syllabus">
-              <li>Recherche rapide et fiable sur le web</li>
-              <li>Google Drive, e-mail pro et partage de fichiers</li>
-              <li>Sécurité des comptes et prévention des arnaques</li>
-            </ul>
-            <div class="formation-footer">
-              <span class="formation-price">5 000 FCFA</span>
-              <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20Internet." target="_blank" rel="noopener">S'inscrire</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CANVA -->
-        <article class="formation-card">
-          <div class="formation-top">
-            <span class="formation-tag">Formation • Canva</span>
-            <span class="level-badge">Design</span>
-          </div>
-          <div class="formation-body">
-            <h3 class="formation-title">Créer ses Visuels sur Canva</h3>
-            <p class="formation-desc">Réalisez des affiches, statuts WhatsApp et publications pros.</p>
-            <ul class="syllabus">
-              <li>Choix des formats, couleurs et typographies</li>
-              <li>Détourage, mise en valeur produit et modèles</li>
-              <li>Export HD pour WhatsApp, réseaux et impression</li>
-            </ul>
-            <div class="formation-footer">
-              <span class="formation-price">6 000 FCFA</span>
-              <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20Canva." target="_blank" rel="noopener">S'inscrire</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- INTELLIGENCE ARTIFICIELLE (IA) -->
-        <article class="formation-card ia-card">
-          <div class="formation-top">
-            <span class="formation-tag">Formation • Intelligence Artificielle</span>
-            <span class="level-badge">Nouveau • IA</span>
-          </div>
-          <div class="formation-body">
-            <h3 class="formation-title">Maîtriser l'IA au Quotidien</h3>
-            <p class="formation-desc">Utilisez ChatGPT, Gemini et les outils IA pour travailler 10x plus vite.</p>
-            <ul class="syllabus">
-              <li>Écrire de bons prompts pour obtenir des résultats précis</li>
-              <li>Rédiger des textes publicitaires, devis et publications</li>
-              <li>Générer des images, idées business et résumer des cours</li>
-            </ul>
-            <div class="formation-footer">
-              <span class="formation-price">7 000 FCFA</span>
-              <a class="btn-order" href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20%C3%A0%20la%20formation%20Intelligence%20Artificielle%20%28IA%29." target="_blank" rel="noopener">S'inscrire</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <!-- SECTION PACK COMPLET FORMATIONS -->
-  <section id="formations" class="pack-section">
-    <div class="container">
-      <article class="pack-card">
-        <div class="pack-header">
-          <span class="pack-badge">Pack Complet • 6 Formations en 1</span>
-        </div>
-
-        <h2 class="pack-title">Formation Complète Bureautique, Design &amp; IA</h2>
-        <p class="pack-desc">
-          Maîtrisez tous les outils indispensables pour gérer votre activité, travailler efficacement et créer vos propres visuels de A à Z :
+        <p>
+            L'INSCRIPTION EST OBLIGATOIRE POUR CONSERVER
+            VOS PRODUITS ET VOS DONNÉES.
+            Créez votre compte dès maintenant pour continuer
+            à utiliser CABAS GESTION.
         </p>
+    </div>
+</div>
 
-        <div class="modules-grid">
-          <div class="module-item"><span>✓</span> Microsoft Excel (Tableaux &amp; Gestion)</div>
-          <div class="module-item"><span>✓</span> Microsoft Word (Documents &amp; Factures)</div>
-          <div class="module-item"><span>✓</span> Microsoft PowerPoint (Présentations)</div>
-          <div class="module-item"><span>✓</span> Internet &amp; Outils en ligne</div>
-          <div class="module-item"><span>✓</span> Canva (Création d'affiches pros)</div>
-          <div class="module-item"><span>✓</span> Intelligence Artificielle (IA &amp; Prompts)</div>
+<style>
+.avertissement {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 25px;
+    background: linear-gradient(135deg, #7f1d1d, #dc2626);
+    color: white;
+    border-bottom: 4px solid #fca5a5;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.avertissement-icone {
+    font-size: 35px;
+    flex-shrink: 0;
+}
+
+.avertissement-texte {
+    text-align: center;
+}
+
+.avertissement-texte strong {
+    display: block;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.avertissement-texte p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.btn-abonnement {
+    display: block;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin: 15px 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-abonnement:hover {
+    background: #15803d;
+}
+
+/* VERSION MOBILE */
+@media (max-width: 600px) {
+    .avertissement {
+        gap: 8px;
+        padding: 12px 10px;
+    }
+
+    .avertissement-icone {
+        font-size: 25px;
+    }
+
+    .avertissement-texte strong {
+        font-size: 13px;
+    }
+
+    .avertissement-texte p {
+        font-size: 11px;
+    }
+}
+</style>
+
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>CABAS GESTION</h2>
         </div>
 
-        <div class="pack-footer">
-          <div class="pack-price-box">
-            <span class="pack-price-label">Tarif Pack Complet</span>
-            <span class="pack-price">50 000 FCFA</span>
-          </div>
-          <a
-            class="btn-pack"
-            href="https://wa.me/2290160147663?text=Bonjour%20!%20Je%20veux%20m%27inscrire%20au%20Pack%20Complet%20de%20Formations%20%28Excel%2C%20Word%2C%20PowerPoint%2C%20Internet%2C%20Canva%20%26%20IA%29%20%C3%A0%2050%20000%20FCFA."
-            target="_blank"
-            rel="noopener"
-          >
-            S'inscrire au Pack sur WhatsApp
-          </a>
-        </div>
-      </article>
-    </div>
-  </section>
+        <nav>
+            <a href="#dashboard">Tableau de bord</a>
+            <a href="#produits">Catalogue produits</a>
+            <a href="#ventes">Ventes</a>
+            <a href="#stock">Gestion du stock</a>
+            <a href="#achats">Achats</a>
+            <a href="#categories">Catégories</a>
+			<a href="nouveau 2.html">Inscription</a>
+        </nav>
+	
+<a href="https://wa.me/229160147663?text=Bonjour%2C%20je%20souhaite%20renouveler%20mon%20abonnement%20GESTION%20PRO." 
+   target="_blank" 
+   class="btn-abonnement">
+    🔄 Renouveler mon abonnement
+</a>
 
-  <footer>
-    <div class="container">
-      © 2026 AFFICHES PRO — Conception d'affiches, bâches publicitaires &amp; formations.
+
+        <div class="profil">
+            <p>Mon entreprise</p>
+            <span>Espace de gestion</span>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- EN-TETE -->
+        <header class="header">
+
+            <div>
+                <h1>Tableau de bord</h1>
+                <p>Bienvenue dans votre espace de gestion</p>
+            </div>
+
+            <div class="user">
+                <span>Mon compte</span>
+            </div>
+
+        </header>
+
+
+        <!-- TABLEAU DE BORD -->
+        <section id="dashboard">
+
+            <h2>Vue générale</h2>
+			<button type="button" id="exporter-dashboard">
+    📥 Exporter mon tableau de bord
+</button>
+
+            <div class="statistiques">
+
+                <div class="card">
+                    <h3>Ventes du jour</h3>
+                    <p id="ventes-jour">0 FCFA</p>
+                </div>
+
+                <div class="card">
+                    <h3>Ventes du mois</h3>
+                    <p id="ventes-mois">0 FCFA</p>
+                </div>
+
+                <div class="card">
+                    <h3>Bénéfices du mois</h3>
+                    <p id="benefices">0 FCFA</p>
+                </div>
+
+                <div class="card">
+                    <h3>Valeur du stock</h3>
+                    <p id="valeur-stock">0 FCFA</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATALOGUE DES PRODUITS -->
+        <section id="produits">
+
+            <h2>Catalogue des produits</h2>
+
+            <h4 style="padding-bottom: 30px">Ajouter un nouveau produit</h4>
+
+            <form id="formulaire-produit">
+
+                <label for="reference">Référence du produit</label>
+                <input type="text" id="reference" placeholder="Ex : PRD001">
+
+                <label for="nom-produit">Nom du produit</label>
+                <input type="text" id="nom-produit" placeholder="Saisir le nom du produit">
+
+                <label for="categorie-produit">Catégorie</label>
+                <input type="text" id="categorie-produit" placeholder="Saisir la catégorie">
+
+                <label for="unite-produit">Unité</label>
+                <input type="text" id="unite-produit" placeholder="Ex : pièce, carton, kg">
+
+                <label for="prix-achat-produit">Prix d'achat</label>
+                <input type="number" id="prix-achat-produit" min="0" placeholder="Prix d'achat">
+
+                <label for="prix-vente-produit">Prix de vente</label>
+                <input type="number" id="prix-vente-produit" min="0" placeholder="Prix de vente">
+
+                <label for="stock-initial">Stock initial</label>
+                <input type="number" id="stock-initial" min="0" placeholder="Quantité disponible">
+
+                <label for="seuil-alerte">Seuil d'alerte</label>
+                <input type="number" id="seuil-alerte" min="0" placeholder="Quantité minimale">
+
+                <button type="submit">Enregistrer le produit</button>
+
+            </form>
+
+
+            <h3>Liste des produits</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Unité</th>
+                        <th>Prix d'achat</th>
+                        <th>Prix de vente</th>
+                        <th>Marge unitaire</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="liste-produits">
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- GESTION DES VENTES -->
+        <section id="ventes">
+
+            <h2>Gestion des ventes</h2>
+
+            <form id="formulaire-vente">
+
+                <label for="produit-vente">Produit vendu</label>
+
+                <select id="produit-vente">
+                    <option value="">Choisir un produit</option>
+                </select>
+
+
+                <label for="quantite-vente">Quantité</label>
+                <input type="number" id="quantite-vente" min="1">
+
+
+                <label for="prix-vente">Prix de vente unitaire</label>
+                <input type="number" id="prix-vente" min="0">
+
+
+                <label for="mode-paiement">Mode de paiement</label>
+
+                <select id="mode-paiement">
+
+                    <option value="">Choisir</option>
+                    <option value="Espèces">Espèces</option>
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="Virement">Virement</option>
+
+                </select>
+
+
+                <label for="client-vente">Client</label>
+                <input type="text" id="client-vente">
+
+
+                <button type="submit">Enregistrer la vente</button>
+
+            </form>
+
+
+            <h3>Historique des ventes</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Produit</th>
+                        <th>Quantité</th>
+                        <th>Prix unitaire</th>
+                        <th>Total vente</th>
+                        <th>Marge totale</th>
+                        <th>Paiement</th>
+                        <th>Client</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historique-ventes">
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- GESTION DU STOCK -->
+        <section id="stock">
+
+            <h2>Gestion du stock</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Unité</th>
+                        <th>Stock initial</th>
+                        <th>Total achats</th>
+                        <th>Total ventes</th>
+                        <th>Stock actuel</th>
+                        <th>Seuil d'alerte</th>
+                        <th>Statut</th>
+                        <th>Valeur du stock</th>
+                    </tr>
+                </thead>
+
+                <tbody id="liste-stock">
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- GESTION DES ACHATS -->
+        <section id="achats">
+
+            <h2>Gestion des achats</h2>
+
+            <form id="formulaire-achat">
+
+                <label for="produit-achat">Produit acheté</label>
+
+                <select id="produit-achat">
+                    <option value="">Choisir un produit</option>
+                </select>
+
+
+                <label for="quantite-achat">Quantité</label>
+                <input type="number" id="quantite-achat" min="1">
+
+
+                <label for="prix-achat">Prix unitaire</label>
+                <input type="number" id="prix-achat" min="0">
+
+
+                <label for="fournisseur">Fournisseur</label>
+                <input type="text" id="fournisseur">
+
+
+                <button type="submit">Enregistrer l'achat</button>
+
+            </form>
+
+
+            <h3>Historique des achats</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Produit</th>
+                        <th>Catégorie</th>
+                        <th>Quantité</th>
+                        <th>Unité</th>
+                        <th>Prix unitaire</th>
+                        <th>Total</th>
+                        <th>Fournisseur</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historique-achats">
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- GESTION DES CATEGORIES -->
+        <section id="categories">
+
+            <h2>Gestion des catégories</h2>
+
+            <form id="formulaire-categorie">
+
+                <label for="nom-categorie">Nom de la catégorie</label>
+                <input type="text" id="nom-categorie">
+
+                <button type="submit">Ajouter une catégorie</button>
+
+            </form>
+
+
+            <ul id="liste-categories">
+            </ul>
+
+        </section>
+
+    </main>
+	<div id="modal-ticket" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div style="background:#fff; color:#111; width:100%; max-width:340px; padding:16px; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.35);">
+        <div id="contenu-ticket-apercu"></div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+            <button type="button" id="btn-imprimer-ticket" style="flex:1; padding:10px; cursor:pointer; font-weight:bold;">Imprimer / PDF</button>
+            <button type="button" id="btn-fermer-ticket" style="flex:1; padding:10px; cursor:pointer;">Fermer</button>
+        </div>
     </div>
-    <p>WhatsApp : +229 01 60 14 76 63</p>
-    <p><a href="https://www.facebook.com/profile.php?id=61594537991245" target="_blank" rel="noopener">Discuter sur Facebook</a></p>
-    <p><a href="https://www.youtube.com/@MetohCabasse-b1q" target="_blank" rel="noopener">Voir ma chaîne YouTube</a></p>
-  </footer>
+</div>
+
+ <script src="nouveau 1.js"></script>
+ <script src="index.js"></script>
 
 </body>
 </html>
