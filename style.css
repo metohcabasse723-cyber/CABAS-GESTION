@@ -60,13 +60,13 @@ body {
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 5px;
 }
 
 .sidebar nav a {
     text-decoration: none;
     color: #cbd5e1;
-    padding: 14px;
+    padding: 5px;
     border-radius: 8px;
     transition: 0.3s;
 }
