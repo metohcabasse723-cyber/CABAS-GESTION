@@ -6,7 +6,7 @@
     "use strict";
 
     // Remplace par l'URL de déploiement de ton Google Apps Script
-    var API_URL = "https://script.google.com/macros/s/AKfycbzNCVunHK4rCvwYQep4uMKDPOQiaG8CcvKpfa-2OifSfQCg7wH48fVSN1tyc6aS6MoX/exec";
+    var API_URL = "https://script.google.com/macros/s/AKfycbz5z2c3Fl5hkR3ogqy3sxpBuCO_SXQ3oCZsrLVS4dIqcvMlhEro2lbXAef_wabjDAdu/exec";
 
     // Durée du cycle d'accès après validation : 30 jours
     var DUREE_CYCLE_MS = 30 * 24 * 60 * 60 * 1000;
