@@ -1,0 +1,7 @@
+{
+  "name": "CABAS GESTION",
+  "short_name": "CaissePro",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3144/3144456.png", "sizes": "512x512", "type": "image/png" }]
+}
