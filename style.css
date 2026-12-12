@@ -35,8 +35,9 @@ body {
 ========================= */
 
 .sidebar {
+    box-sizing: border-box;
     width: 250px;
-    height: calc(100vh - 80px);
+    height: calc(100dvh - 80px);
     background: var(--primary);
     color: var(--white);
     position: fixed;
@@ -44,7 +45,10 @@ body {
     left: 0;
     display: flex;
     flex-direction: column;
+    gap: 10px;
     padding: 25px 15px;
+    overflow-y: auto;
+    z-index: 90;
 }
 
 .logo {
@@ -66,7 +70,7 @@ body {
 .sidebar nav a {
     text-decoration: none;
     color: #cbd5e1;
-    padding: 5px;
+    padding: 10px;
     border-radius: 8px;
     transition: 0.3s;
 }
