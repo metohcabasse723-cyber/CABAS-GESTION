@@ -6,7 +6,8 @@ const FICHIERS_A_GARDER = [
   './install.js',
   './nouveau 1.js',
   './style.css',
-  './index.js'
+  './index.js',
+  './nouveau 2.html'
 ];
 
 self.addEventListener('install', (event) => {
