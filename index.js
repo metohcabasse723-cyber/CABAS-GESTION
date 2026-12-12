@@ -1,9 +1,9 @@
-
 (function () {
     "use strict";
     var API_URL = "https://script.google.com/macros/s/AKfycbz5z2c3Fl5hkR3ogqy3sxpBuCO_SXQ3oCZsrLVS4dIqcvMlhEro2lbXAef_wabjDAdu/exec";
-    var DUREE_CYCLE_MS = 30 * 24 * 60 * 60 * 1000;
-    var CLE_SESSION = "cabas_gs_session_30j_v1";
+    var DUREE_INSCRIPTION_MS = 20 * 24 * 60 * 60 * 1000; // 20 jours à l'inscription
+    var DUREE_RENOUVELLEMENT_MS = 30 * 24 * 60 * 60 * 1000; // 30 jours après paiement
+    var CLE_SESSION = "cabas_gs_session_20j_v1";
     var memoireSession = null;
 
     function nettoyerCode(val) {
@@ -39,12 +39,18 @@
         } catch (e) {}
     }
 
-    function sauvegarderSession(code, entreprise, expirationServeur) {
+    function sauvegarderSession(code, entreprise, expirationServeur, typeCycle) {
+        var dureeMs = (typeCycle === "renouvellement") ? DUREE_RENOUVELLEMENT_MS : DUREE_INSCRIPTION_MS;
+        var debut = Date.now();
+        var expirationCalculee = expirationServeur || new Date(debut + dureeMs).toISOString().slice(0, 10);
+
         var payload = JSON.stringify({
             code: nettoyerCode(code),
             entreprise: entreprise || "",
-            expirationServeur: expirationServeur || "",
-            debutCycle: Date.now()
+            typeCycle: typeCycle || "inscription",
+            dureeMs: dureeMs,
+            expirationServeur: expirationCalculee,
+            debutCycle: debut
         });
 
         memoireSession = payload;
@@ -91,17 +97,20 @@
         supprimerCookie(CLE_SESSION);
     }
 
-    function session30JoursValide() {
+    function sessionValide() {
         var session = lireSession();
         if (!session) return false;
 
+        var dureeAutorisee = (typeof session.dureeMs === "number" && session.dureeMs > 0)
+            ? session.dureeMs
+            : DUREE_INSCRIPTION_MS;
+
         var ecoule = Date.now() - session.debutCycle;
-        if (ecoule < 0 || ecoule >= DUREE_CYCLE_MS) {
+        if (ecoule < 0 || ecoule >= dureeAutorisee) {
             effacerSession();
             return false;
         }
 
-        // Vérifie aussi si la date d'expiration enregistrée côté feuille est dépassée
         if (session.expirationServeur) {
             var fin = new Date(session.expirationServeur + "T23:59:59");
             if (!isNaN(fin.getTime()) && Date.now() > fin.getTime()) {
@@ -133,6 +142,10 @@
         var el = document.getElementById("cabas-verrou-gs");
         if (el && el.parentNode) {
             el.parentNode.removeChild(el);
+        }
+        var conteneurInscription = document.querySelector(".inscription-container");
+        if (conteneurInscription) {
+            conteneurInscription.style.display = "none";
         }
         try {
             document.documentElement.style.overflow = "";
@@ -184,7 +197,7 @@
         titre.style.cssText = "margin: 0 0 10px 0; font-size: 22px;";
 
         var desc = document.createElement("p");
-        desc.textContent = texteMotif || "Saisissez votre code de paiement pour activer 30 jours d'accès.";
+        desc.textContent = texteMotif || "Votre période d'essai de 20 jours est terminée. Saisissez votre code pour activer 30 jours d'accès.";
         desc.style.cssText = "margin: 0 0 20px 0; font-size: 14px; line-height: 1.5; color: #475569;";
 
         var form = document.createElement("form");
@@ -245,7 +258,7 @@
             verifierCodeAuServeur(code)
                 .then(function (res) {
                     if (res && res.autorise === true) {
-                        sauvegarderSession(code, res.entreprise, res.expiration);
+                        sauvegarderSession(code, res.entreprise, res.expiration, "renouvellement");
                         msg.style.color = "#16a34a";
                         msg.textContent = "Accès validé pour 30 jours !";
                         setTimeout(function () {
@@ -268,11 +281,11 @@
     }
 
     function demarrer() {
-        if (session30JoursValide()) {
+        if (sessionValide()) {
             retirerVerrou();
         } else {
             afficherVerrou(
-                "Votre cycle de 30 jours est terminé ou aucun code valide n'est activé. Saisissez votre code de paiement."
+                "Votre cycle de 20 jours est terminé ou aucun code valide n'est activé. Saisissez votre code de paiement pour 30 jours."
             );
         }
     }
@@ -284,9 +297,9 @@
     }
 
     setInterval(function () {
-        if (!session30JoursValide()) {
+        if (!sessionValide()) {
             afficherVerrou(
-                "Vos 30 jours d'accès sont écoulés. Saisissez un nouveau code de paiement."
+                "Votre période d'accès est écoulée. Saisissez un code de paiement pour activer 30 jours."
             );
         }
     }, 60000);
