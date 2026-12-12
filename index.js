@@ -1,17 +1,8 @@
-/* =====================================================================
-   CABAS GESTION — VÉRIFICATION PAIEMENT (30 JOURS + GOOGLE APPS SCRIPT)
-   ===================================================================== */
 
 (function () {
     "use strict";
-
-    // Remplace par l'URL de déploiement de ton Google Apps Script
     var API_URL = "https://script.google.com/macros/s/AKfycbz5z2c3Fl5hkR3ogqy3sxpBuCO_SXQ3oCZsrLVS4dIqcvMlhEro2lbXAef_wabjDAdu/exec";
-
-    // Durée du cycle d'accès après validation : 30 jours
     var DUREE_CYCLE_MS = 30 * 24 * 60 * 60 * 1000;
-
-    // Clé de stockage de la session
     var CLE_SESSION = "cabas_gs_session_30j_v1";
     var memoireSession = null;
 
