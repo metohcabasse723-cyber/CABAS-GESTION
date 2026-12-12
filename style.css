@@ -1,197 +1,455 @@
-/* Section Pack Formation Complet */
-.pack-section {
-  padding: 24px 0 70px;
-  scroll-margin-top: 76px;
-}
 
-.pack-card {
-  background: linear-gradient(145deg, #1e293b 0%, #162032 100%);
-  border: 2px solid var(--accent);
-  border-radius: 16px;
-  padding: 28px 24px;
-  max-width: 820px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
+/* =========================
+   1. CONFIGURATION GENERALE
+========================= */
 
-.pack-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.pack-badge {
-  background: rgba(245, 158, 11, 0.18);
-  color: #fcd34d;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.pack-title {
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 800;
-  color: var(--text);
-}
-
-.pack-desc {
-  color: var(--muted);
-  font-size: 0.98rem;
-}
-
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
-  margin: 6px 0;
-}
-
-.module-item {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #f8fafc;
-}
-
-.module-item span {
-  color: var(--accent);
-  font-weight: 800;
-  margin-right: 6px;
-}
-
-.pack-footer {
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.pack-price-box {
-  display: flex;
-  flex-direction: column;
-}
-
-.pack-price-label {
-  font-size: 0.82rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.pack-price {
-  font-size: 1.7rem;
-  font-weight: 800;
-  color: #fde68a;
-}
-
-.btn-pack {
-  background: var(--whatsapp);
-  color: #052e16;
-  text-decoration: none;
-  padding: 14px 24px;
-  border-radius: 10px;
-  font-weight: 800;
-  font-size: 1rem;
-  display: inline-block;
-  transition: background 0.2s;
-}
-
-.btn-pack:hover {
-  background: var(--whatsapp-hover);
-  color: #ffffff;
-}
-
-.prix {
-  max-width: 520px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: #1f2937;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.prix h2 {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #111827;
-}
-
-.prix p {
-  margin: 0 0 1rem;
-  font-size: 1rem;
-  color: #4b5563;
-}
-
-/* Mise en valeur de la formule et de l'exemple */
-.prix p:nth-of-type(2),
-.prix p:nth-of-type(3) {
-  background-color: #f9fafb;
-  border-left: 4px solid #25d366;
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  text-align: left;
-  color: #111827;
-  font-weight: 500;
-}
-
-.prix .btn {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding: 0.85rem 1.5rem;
-  background-color: #25d366;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.prix .btn:hover {
-  background-color: #1ebe5d;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
-}
-
-.prix .btn:active {
-  transform: translateY(0);
-}
-
-/* Adaptation mobile */
-@media (max-width: 480px) {
-  .prix {
-    margin: 1rem;
-    padding: 1.4rem;
-  }
-
-  .prix h2 {
-    font-size: 1.25rem;
-  }
-
-  .prix .btn {
-    width: 100%;
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
-  }
+}
+
+:root {
+    --primary: #1e293b;
+    --secondary: #334155;
+    --accent: #2563eb;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* =========================
+   2. MENU LATERAL
+========================= */
+
+.sidebar {
+    width: 250px;
+    height: calc(100vh - 80px);
+    background: var(--primary);
+    color: var(--white);
+    position: fixed;
+    top: 80px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #60a5fa;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #cbd5e1;
+    padding: 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.profil {
+    margin-top: auto;
+    padding: 15px;
+    background: var(--secondary);
+    border-radius: 8px;
+}
+
+.profil p {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.profil span {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+
+/* =========================
+   3. CONTENU PRINCIPAL
+========================= */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.header h1 {
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.user {
+    background: #eff6ff;
+    color: var(--accent);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   4. SECTIONS
+========================= */
+
+section {
+    background: var(--white);
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   5. CARTES STATISTIQUES
+========================= */
+
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 22px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+}
+
+.card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+
+/* =========================
+   6. BOUTONS
+========================= */
+
+button {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   7. TABLEAUX
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 750px;
+}
+
+thead {
+    background: #eff6ff;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+th {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+td {
+    color: var(--muted);
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+/* =========================
+   8. FORMULAIRES
+========================= */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 20px;
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--secondary);
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: var(--white);
+}
+
+form input:focus,
+form select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   9. LISTE DES CATEGORIES
+========================= */
+
+#liste-categories {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#liste-categories li {
+    padding: 12px 18px;
+    background: #eff6ff;
+    color: var(--accent);
+    border-radius: 8px;
+}
+
+
+/* =========================
+   10. RESPONSIVE TABLETTE
+========================= */
+
+@media screen and (max-width: 1100px) {
+
+    .statistiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   11. RESPONSIVE MOBILE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: auto;
+        padding: 15px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .profil {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 18px;
+        overflow-x: auto;
+    }
+
+    .statistiques {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form button {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================
+   12. AVERTISSEMENT GESTION PRO
+========================= */
+
+.avertissement {
+    width: 100%;
+    min-height: 80px;
+    padding: 14px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    background: linear-gradient(120deg, #7f1d1d, #dc2626);
+    color: #ffffff;
+
+    text-align: center;
+    border-bottom: 3px solid #fca5a5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+
+    position: sticky;
+    top: 0;
+    z-index: 10001;
+}
+
+.avertissement-icone {
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.avertissement-texte strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.avertissement-texte p {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* RESPONSIVE AVERTISSEMENT */
+
+@media screen and (max-width: 768px) {
+
+    .avertissement {
+        min-height: auto;
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .avertissement-icone {
+        font-size: 23px;
+    }
+
+    .avertissement-texte strong {
+        font-size: 12px;
+    }
+
+    .avertissement-texte p {
+        font-size: 11px;
+    }
+
 }
