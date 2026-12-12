@@ -1,459 +1,287 @@
-
-/* =========================
-   1. CONFIGURATION GENERALE
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* ======================================
+   1. VARIABLES & BASE DU SITE
+   ====================================== */
+:root {
+  --primary: #0f172a;
+  --primary-light: #1e293b;
+  --accent: #f59e0b;
+  --whatsapp: #25d366;
+  --whatsapp-hover: #1ebe5d;
+  --bg-page: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+  --header-height: 80px;
+  --sidebar-width: 250px;
 }
 
-:root {
-    --primary: #1e293b;
-    --secondary: #334155;
-    --accent: #2563eb;
-    --background: #f1f5f9;
-    --white: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-    --danger: #dc2626;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text);
+  line-height: 1.5;
 }
 
-
-/* =========================
-   2. MENU LATERAL
-========================= */
+/* ======================================
+   2. EN-TETE & BARRE LATERALE ADAPTATIVE
+   ====================================== */
+header,
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 100;
+}
 
 .sidebar {
-    box-sizing: border-box;
-    width: 250px;
-    height: calc(100dvh - 80px);
-    background: var(--primary);
-    color: var(--white);
-    position: fixed;
-    top: 80px;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 25px 15px;
-    overflow-y: auto;
-    z-index: 90;
+  width: var(--sidebar-width);
+  height: calc(100dvh - var(--header-height));
+  background: linear-gradient(180deg, var(--primary) 0%, #162032 100%);
+  color: var(--white);
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 14px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s ease, width 0.25s ease;
+  z-index: 90;
 }
 
-.logo {
-    text-align: center;
-    margin-bottom: 40px;
+.sidebar a,
+.sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-.logo h2 {
-    font-size: 22px;
-    color: #60a5fa;
+.sidebar a:hover,
+.sidebar button:hover,
+.sidebar a.active,
+.sidebar button.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  transform: translateX(3px);
 }
 
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
+/* Contenu principal décalé proprement sur grand écran */
+main,
+.main-content,
+.content {
+  margin-top: var(--header-height);
+  margin-left: var(--sidebar-width);
+  padding: 28px;
+  min-height: calc(100dvh - var(--header-height));
+  transition: margin-left 0.28s ease;
 }
 
-.sidebar nav a {
-    text-decoration: none;
-    color: #cbd5e1;
-    padding: 10px;
-    border-radius: 8px;
-    transition: 0.3s;
+/* ======================================
+   3. CARTES, FORMULAIRES & TABLEAUX
+   ====================================== */
+.card,
+section,
+.pack-card,
+.prix {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+  margin-bottom: 22px;
 }
 
-.sidebar nav a:hover {
-    background: var(--secondary);
-    color: var(--white);
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.profil {
-    margin-top: auto;
-    padding: 15px;
-    background: var(--secondary);
-    border-radius: 8px;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
-.profil p {
-    font-weight: bold;
-    margin-bottom: 5px;
+button[type="submit"],
+.btn-primary {
+  padding: 12px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.profil span {
-    font-size: 13px;
-    color: #cbd5e1;
+button[type="submit"]:hover,
+.btn-primary:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
 }
 
-
-/* =========================
-   3. CONTENU PRINCIPAL
-========================= */
-
-.main-content {
-    margin-left: 250px;
-    padding: 30px;
+/* Tableaux fluides et lisibles */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
 }
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--white);
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.header h1 {
-    font-size: 24px;
-    margin-bottom: 7px;
-}
-
-.header p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.user {
-    background: #eff6ff;
-    color: var(--accent);
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-
-/* =========================
-   4. SECTIONS
-========================= */
-
-section {
-    background: var(--white);
-    padding: 25px;
-    margin-bottom: 30px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    scroll-margin-top: 20px;
-}
-
-section h2 {
-    font-size: 21px;
-    margin-bottom: 25px;
-}
-
-
-/* =========================
-   5. CARTES STATISTIQUES
-========================= */
-
-.statistiques {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.card {
-    padding: 22px;
-    border-radius: 10px;
-    background: #f8fafc;
-    border-left: 4px solid var(--accent);
-}
-
-.card h3 {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-.card p {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--primary);
-}
-
-
-/* =========================
-   6. BOUTONS
-========================= */
-
-button {
-    background: var(--accent);
-    color: var(--white);
-    border: none;
-    padding: 12px 20px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.3s;
-    margin-bottom: 20px;
-}
-
-button:hover {
-    background: #1d4ed8;
-    transform: translateY(-1px);
-}
-
-
-/* =========================
-   7. TABLEAUX
-========================= */
 
 table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    min-width: 750px;
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-thead {
-    background: #eff6ff;
-}
-
-th, td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
 }
 
 th {
-    color: var(--primary);
-    font-weight: bold;
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
 }
 
-td {
-    color: var(--muted);
+tr:hover td {
+  background: #f8fafc;
 }
 
-tbody tr:hover {
-    background: #f8fafc;
+/* ======================================
+   4. BOUTON RENOUVELER ABONNEMENT
+   ====================================== */
+.btn-abonnement {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  margin-top: auto;
+  background: linear-gradient(135deg, var(--whatsapp) 0%, #16a34a 100%);
+  color: #ffffff !important;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-
-/* =========================
-   8. FORMULAIRES
-========================= */
-
-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px 20px;
-    max-width: 750px;
-    margin-bottom: 30px;
+.btn-abonnement:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(22, 163, 74, 0.38);
+  filter: brightness(1.04);
 }
 
-form label {
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--secondary);
-}
-
-form input,
-form select {
+/* ======================================
+   5. ADAPTATION TABLETTE & MOBILE
+   ====================================== */
+@media (max-width: 900px) {
+  .sidebar {
     width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    outline: none;
-    font-size: 14px;
-    background: var(--white);
-}
-
-form input:focus,
-form select:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-}
-
-form button {
-    grid-column: 1 / -1;
-    justify-self: start;
-    margin-top: 10px;
-}
-
-
-/* =========================
-   9. LISTE DES CATEGORIES
-========================= */
-
-#liste-categories {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-#liste-categories li {
-    padding: 12px 18px;
-    background: #eff6ff;
-    color: var(--accent);
-    border-radius: 8px;
-}
-
-
-/* =========================
-   10. RESPONSIVE TABLETTE
-========================= */
-
-@media screen and (max-width: 1100px) {
-
-    .statistiques {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-
-/* =========================
-   11. RESPONSIVE MOBILE
-========================= */
-
-@media screen and (max-width: 768px) {
-
-    .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        top: auto;
-        padding: 15px;
-    }
-
-    .logo {
-        margin-bottom: 20px;
-    }
-
-    .sidebar nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .sidebar nav a {
-        font-size: 12px;
-        padding: 10px;
-    }
-
-    .profil {
-        display: none;
-    }
-
-    .main-content {
-        margin-left: 0;
-        padding: 15px;
-    }
-
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    .header h1 {
-        font-size: 20px;
-    }
-
-    section {
-        padding: 18px;
-        overflow-x: auto;
-    }
-
-    .statistiques {
-        grid-template-columns: 1fr;
-    }
-
-    form {
-        grid-template-columns: 1fr;
-    }
-
-    form button {
-        grid-column: auto;
-    }
-
-}
-
-
-/* =========================
-   12. AVERTISSEMENT GESTION PRO
-========================= */
-
-.avertissement {
-    width: 100%;
-    min-height: 80px;
-    padding: 14px 20px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-
-    background: linear-gradient(120deg, #7f1d1d, #dc2626);
-    color: #ffffff;
-
-    text-align: center;
-    border-bottom: 3px solid #fca5a5;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-
+    height: auto;
     position: sticky;
-    top: 0;
-    z-index: 10001;
+    top: var(--header-height);
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 12px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .sidebar a,
+  .sidebar button {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+  }
+
+  .sidebar a:hover,
+  .sidebar button:hover {
+    transform: none;
+  }
+
+  .btn-abonnement {
+    margin-top: 0;
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    font-size: 0.86rem;
+  }
+
+  main,
+  .main-content,
+  .content {
+    margin-left: 0;
+    margin-top: var(--header-height);
+    padding: 18px 14px;
+  }
 }
 
-.avertissement-icone {
-    font-size: 30px;
-    flex-shrink: 0;
-}
+@media (max-width: 480px) {
+  :root {
+    --header-height: 68px;
+  }
 
-.avertissement-texte strong {
-    display: block;
-    font-size: 16px;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-}
+  header,
+  .topbar {
+    padding: 0 14px;
+  }
 
-.avertissement-texte p {
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1.5;
-    margin: 0;
-}
-
-
-/* RESPONSIVE AVERTISSEMENT */
-
-@media screen and (max-width: 768px) {
-
-    .avertissement {
-        min-height: auto;
-        padding: 12px 10px;
-        gap: 8px;
-    }
-
-    .avertissement-icone {
-        font-size: 23px;
-    }
-
-    .avertissement-texte strong {
-        font-size: 12px;
-    }
-
-    .avertissement-texte p {
-        font-size: 11px;
-    }
-
+  .card,
+  section,
+  .prix {
+    padding: 16px;
+    border-radius: 12px;
+  }
 }
