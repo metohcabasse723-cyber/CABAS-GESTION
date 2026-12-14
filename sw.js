@@ -1,40 +1,61 @@
-const CACHE_NAME = 'logiciel-caisse-v1';
-const FICHIERS_A_GARDER = [
-  './',
-  './index.html',
-  './manifest.json',
-  './install.js',
-  './nouveau 1.js',
-  './style.css',
-  './index.js',
-  './nouveau 2.html'
+const CACHE_NAME = "cabas-gestion-v3"; // Change ce numéro à chaque mise à jour (v3, v4, v5...)
+
+const ASSETS_A_METTRE_EN_CACHE = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./nouveau 1.js",
+  "./index.js",
+  "./install.js",
+  "./manifest.json",
+  "./LOGO.png",
+  "./nouveau 2.html"
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(FICHIERS_A_GARDER))
-  );
+// Installation : mise en cache des nouveaux fichiers
+self.addEventListener("install", function (event) {
   self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cles) =>
-      Promise.all(cles.filter((c) => c !== CACHE_NAME).map((c) => caches.delete(c)))
-    )
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(ASSETS_A_METTRE_EN_CACHE);
+    })
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
+// Activation : suppression des anciens caches
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (cles) {
+      return Promise.all(
+        cles.map(function (cle) {
+          if (cle !== CACHE_NAME) {
+            return caches.delete(cle);
+          }
+        })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+// Interception des requêtes : réseau d'abord pour HTML/JS/CSS, secours sur le cache
+self.addEventListener("fetch", function (event) {
+  if (event.request.method !== "GET") return;
+
   event.respondWith(
-    caches.match(event.request).then((reponseEnCache) => {
-      return reponseEnCache || fetch(event.request).then((reponseReseau) => {
-        return caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, reponseReseau.clone());
-          return reponseReseau;
-        });
-      });
-    }).catch(() => caches.match('./index.html'))
+    fetch(event.request)
+      .then(function (reponseReseau) {
+        if (reponseReseau && reponseReseau.status === 200) {
+          let copie = reponseReseau.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(event.request, copie);
+          });
+        }
+        return reponseReseau;
+      })
+      .catch(function () {
+        return caches.match(event.request);
+      })
   );
 });
