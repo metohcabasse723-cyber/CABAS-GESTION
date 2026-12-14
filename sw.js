@@ -1,4 +1,4 @@
-const CACHE_NAME = "cabas-gestion-v5"; // Change ce numéro à chaque mise à jour (v3, v4, v5...)
+const CACHE_NAME = "cabas-gestion-v6"; // Change ce numéro à chaque mise à jour (v3, v4, v5...)
 
 const ASSETS_A_METTRE_EN_CACHE = [
   "./",
