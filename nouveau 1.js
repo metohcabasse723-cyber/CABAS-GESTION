@@ -1046,4 +1046,3 @@ if (boutonExport) {
         }
     });
 }
-```[cite: 3]
