@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - CABAS GESTION</title>
+    <title>Inscription - GESTION PRO</title>
 
     <style>
         * {
@@ -79,20 +78,21 @@
             margin-top: 10px;
         }
 
-        button:hover {
+        button:hover:not(:disabled) {
             background: #15803d;
         }
 
-        p {
-            text-align: center;
-            margin-top: 20px;
-            color: #64748b;
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
 
-        a {
-            color: #16a34a;
-            text-decoration: none;
+        #message-inscription {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 14px;
             font-weight: bold;
+            color: #334155;
         }
     </style>
 </head>
@@ -118,9 +118,11 @@
             <label for="telephone">Numéro de téléphone</label>
             <input type="tel" id="telephone" required>
 
-            <button type="submit">Envoyer ma demande</button>
+            <button type="submit" id="btn-inscription">Démarrer mon accès</button>
 
-        </form> 
+        </form>
+
+        <div id="message-inscription"></div>
 
     </div>
 
@@ -128,7 +130,7 @@
     (function () {
         var API_URL = "https://script.google.com/macros/s/AKfycbz5z2c3Fl5hkR3ogqy3sxpBuCO_SXQ3oCZsrLVS4dIqcvMlhEro2lbXAef_wabjDAdu/exec";
         var CLE_SESSION = "cabas_gs_session_20j_v1";
-        var DUREE_CYCLE_MS = 20 * 24 * 60 * 60 * 1000;
+        var PAGE_APP = "./index.html";
 
         var formulaire = document.querySelector("#formulaire-inscription");
         var entreprise = document.querySelector("#entreprise");
@@ -138,11 +140,23 @@
         var bouton = document.querySelector("#btn-inscription");
         var messageZone = document.querySelector("#message-inscription");
 
+        try {
+            var existante = localStorage.getItem(CLE_SESSION);
+            if (existante) {
+                var parsed = JSON.parse(existante);
+                if (parsed && parsed.entreprise) {
+                    window.location.href = PAGE_APP;
+                    return;
+                }
+            }
+        } catch (e) {}
+
         formulaire.addEventListener("submit", function (event) {
             event.preventDefault();
 
             bouton.disabled = true;
             bouton.textContent = "Activation en cours...";
+            messageZone.style.color = "#334155";
             messageZone.textContent = "";
 
             var params = new URLSearchParams({
@@ -170,6 +184,9 @@
                 var session = {
                     code: data.code || "INSCRIPTION",
                     entreprise: entreprise.value.trim(),
+                    responsable: responsable.value.trim(),
+                    email: email.value.trim(),
+                    telephone: telephone.value.trim(),
                     expirationServeur: data.expiration || "",
                     debutCycle: Date.now()
                 };
@@ -178,27 +195,23 @@
                     localStorage.setItem(CLE_SESSION, JSON.stringify(session));
                 } catch (e) {}
 
-                messageZone.textContent = "Inscription réussie";
+                messageZone.style.color = "#16a34a";
+                messageZone.textContent = "Inscription réussie ! Redirection...";
                 bouton.textContent = "Inscription réussie";
 
                 setTimeout(function () {
-                    var conteneur = document.querySelector(".inscription-container");
-                    if (conteneur) conteneur.style.display = "none";
-                }, 1500);
+                    window.location.href = PAGE_APP;
+                }, 1000);
             })
             .catch(function (err) {
+                messageZone.style.color = "#dc2626";
                 messageZone.textContent = err.message || "Vérifiez votre connexion internet et réessayez.";
                 bouton.disabled = false;
                 bouton.textContent = "Démarrer mon accès";
             });
         });
     })();
-</script>
-	
-	
-	
-	
-	
+    </script>
 
 </body>
 </html>
