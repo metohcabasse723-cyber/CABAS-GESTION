@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    var API_URL = "";
+    var API_URL = "https://script.google.com/macros/s/AKfycbz5z2c3Fl5hkR3ogqy3sxpBuCO_SXQ3oCZsrLVS4dIqcvMlhEro2lbXAef_wabjDAdu/exec";
     var DUREE_INSCRIPTION_MS = 20 * 24 * 60 * 60 * 1000; // 20 jours à l'inscription
     var CLE_SESSION = "cabas_gs_session_20j_v1";
     var memoireSession = null;
