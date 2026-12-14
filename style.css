@@ -321,33 +321,37 @@ section h4 {
 }
 
 /* ==========================================================
-   4. FORMULAIRES PROFESSIONNELS (GRILLE MULTI-COLONNES)
+   4. FORMULAIRES PROPRES (SANS MELANGE DE CHAMPS)
    ========================================================== */
 form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px 18px;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 680px;
   background: #f8fafc;
-  padding: 20px;
+  padding: 22px;
   border-radius: 14px;
   border: 1px solid var(--border);
 }
 
 form label {
   display: block;
-  font-size: 0.84rem;
+  margin-top: 8px;
+  font-size: 0.86rem;
   font-weight: 700;
   color: #334155;
-  margin-bottom: 4px;
+}
+
+form label:first-child {
+  margin-top: 0;
 }
 
 form input,
 form select {
   width: 100%;
-  padding: 11px 13px;
+  padding: 11px 14px;
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   color: var(--text-main);
   background: #ffffff;
   border: 1px solid #cbd5e1;
@@ -363,9 +367,8 @@ form select:focus {
 }
 
 form button[type="submit"] {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: 6px;
+  align-self: flex-start;
+  margin-top: 14px;
   padding: 12px 24px;
   background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
   color: #ffffff;
@@ -435,7 +438,6 @@ tbody tr:hover {
   background-color: #eff6ff;
 }
 
-/* Boutons générés dynamiquement dans les tableaux */
 .supprimer-produit,
 .modifier-vente,
 .ticket-vente,
@@ -577,7 +579,7 @@ tbody tr:hover {
   }
 
   form {
-    grid-template-columns: 1fr;
+    max-width: 100%;
     padding: 14px;
   }
 
